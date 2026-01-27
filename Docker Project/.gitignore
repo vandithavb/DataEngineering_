@@ -1,0 +1,21 @@
+# --- GCP CREDENTIALS (SENSITIVE) ---
+# Ignore the specific file name you used
+my-creds.json
+# Ignore any other potential JSON keys
+*.json
+
+# --- TERRAFORM FILES ---
+# Local .terraform directory (where plugins are downloaded)
+.terraform/
+
+# Terraform state files (contain secret IDs and infrastructure data)
+*.tfstate
+*.tfstate.*
+
+# Terraform variables that might contain secrets
+*.tfvars
+*.tfvars.json
+
+# --- SYSTEM FILES ---
+.DS_Store
+.env
