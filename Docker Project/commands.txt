@@ -1,0 +1,32 @@
+
+uv init .
+
+uv add --dev jupyter
+uv add --dev pgcli
+uv add pandas
+uv add pyarrow
+uv add fastparquet
+uv add sqlalchemy psycopg2-binary
+
+uv run jupyter notebook
+uv run pgcli -h localhost -p 5433 -u postgres -d ny_taxi
+uv run jupyter nbconvert --to=script notebook.ipynb
+uv run ingest_taxi_data.py
+
+docker compose up
+docker build -t taxi_ingest:v1 .
+docker run -it   --network=pg-network   taxi_ingest:v1   --pg_host db   --pg_port 5432
+
+
+#terraform
+1. Download the 64-bit Linux binary
+wget https://releases.hashicorp.com/terraform/1.7.0/terraform_1.7.0_linux_amd64.zip
+unzip terraform_1.7.0_linux_amd64.zip
+sudo mv terraform /usr/local/bin/
+ rm terraform_1.7.0_linux_amd64.zip
+ terraform -v
+
+ terraform init
+ terraform plan 
+ terraform apply
+ terraform destroy
