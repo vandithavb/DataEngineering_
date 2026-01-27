@@ -19,3 +19,9 @@ my-creds.json
 # --- SYSTEM FILES ---
 .DS_Store
 .env
+
+# Python
+__pycache__/
+.venv/
+venv/
+.ipynb_checkpoints/
