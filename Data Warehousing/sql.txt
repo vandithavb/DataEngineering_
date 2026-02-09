@@ -1,0 +1,73 @@
+#1 
+
+CREATE OR REPLACE EXTERNAL TABLE
+  `dezoomcamp.yellow_taxi_external`
+OPTIONS (
+  format = 'PARQUET',
+  uris = ['gs://yellow_taxi_data_v/*.parquet']
+);
+
+SELECT COUNT(*) 
+FROM `dezoomcamp.yellow_taxi_external`;
+
+
+CREATE OR REPLACE TABLE
+`dezoomcamp.yellow_taxi`
+AS
+SELECT *
+FROM `dezoomcamp.yellow_taxi_external`;
+---------------------------------------------
+#2
+
+SELECT
+  COUNT(DISTINCT PULocationID) AS distinct_pu_locations_external
+FROM `dezoomcamp.yellow_taxi_external`;
+
+SELECT
+  COUNT(DISTINCT PULocationID) AS distinct_pu_locations_regular
+FROM `dezoomcamp.yellow_taxi`;
+---------------------------------------------
+#3
+
+SELECT
+  PULocationID,
+  DOLocationID
+FROM `dezoomcamp.yellow_taxi`;
+
+----------------------------------------------
+#4
+
+SELECT COUNT(*) AS zero_fare_trips
+FROM `dezoomcamp.yellow_taxi`
+WHERE fare_amount = 0;
+
+SELECT
+  PULocationID
+FROM `dezoomcamp.yellow_taxi`;
+----------------------------------------------------
+#5
+
+CREATE OR REPLACE TABLE `dezoomcamp.yellow_taxi_optimized`
+PARTITION BY DATE(tpep_dropoff_datetime)
+CLUSTER BY VendorID
+AS
+SELECT *
+FROM `dezoomcamp.yellow_taxi`;
+
+----------------------------------------------
+#6 
+
+SELECT DISTINCT VendorID
+FROM `dezoomcamp.yellow_taxi`
+WHERE DATE(tpep_dropoff_datetime) BETWEEN '2024-03-01' AND '2024-03-15';
+
+
+SELECT DISTINCT VendorID
+FROM `dezoomcamp.yellow_taxi_optimized`
+WHERE DATE(tpep_dropoff_datetime) BETWEEN '2024-03-01' AND '2024-03-15';
+----------------------------------------------------------
+#9
+
+SELECT COUNT(*)
+FROM `dezoomcamp.yellow_taxi`;
+----------------------------------------------------------------
